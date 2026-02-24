@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heart-disease-gui
+  namespace: heart-disease-gui
+  labels:
+    name: heart-disease-gui
+    app: heart-disease-predictor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: heart-disease-gui
+  template:
+    metadata:
+      labels:
+        name: heart-disease-gui
+    spec:
+      containers:
+      - name: heart-disease-gui
+        image: heart-disease-gui
+        imagePullPolicy: Never
+        env:
+        - name: POSTGRES_DB
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_DB
+        - name: POSTGRES_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_HOST
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_PASSWORD
+        - name: POSTGRES_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_PORT
+        - name: POSTGRES_USER
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-secrets
+              key: POSTGRES_USER
+        ports:
+        - containerPort: 5000

@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  POSTGRES_DB: heartdisease_db
+  POSTGRES_HOST: db-service.heart-disease-db
+  POSTGRES_PASSWORD: postgres
+  POSTGRES_PORT: "5858"
+  POSTGRES_USER: postgres
+kind: ConfigMap
+metadata:
+  name: postgres-secrets
+  namespace: heart-disease-gui

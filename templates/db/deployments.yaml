@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heart-disease-db
+  namespace: heart-disease-db
+  labels:
+    name: heart-disease-db
+    app: heart-disease-predictor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: heart-disease-db
+  template:
+    metadata:
+      labels:
+        name: heart-disease-db
+    spec:
+      containers:
+      - name: heart-disease-db
+        image: heart-disease-db
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5858
